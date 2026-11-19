@@ -16,6 +16,12 @@ const MatchResults = ({ match }) => {
           <p>Rent: ₹{match.match.rent}/month</p>
         </div>
         <p>Match Score: {parseFloat(match.score).toFixed(1)}%</p>
+        {match.source === 'bundled' && (
+          <p style={{ fontSize: '0.85rem', opacity: 0.75 }}>
+            Scored from the app's bundled snapshot — the live API host is offline, so the
+            ranking was computed in your browser.
+          </p>
+        )}
       </div>
     </div>
   );
